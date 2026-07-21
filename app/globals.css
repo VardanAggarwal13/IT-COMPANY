@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 232 76% 6%;        /* #060918 deep space navy */
+    --foreground: 234 100% 95%;      /* #E2E6FF near-white */
+    --card: 234 60% 12%;             /* #0D1030 card surface */
+    --card-foreground: 234 100% 95%;
+    --popover: 234 60% 12%;
+    --popover-foreground: 234 100% 95%;
+    --primary: 232 100% 65%;         /* #5266FF electric blue-purple */
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 234 72% 54%;     /* #3E50E0 gradient end */
+    --secondary: 197 74% 50%;        /* #22B5DE cyan accent */
+    --secondary-foreground: 0 0% 100%;
+    --muted: 234 55% 10%;            /* #0A0D28 */
+    --muted-foreground: 232 28% 60%; /* #737AA0 */
+    --accent: 270 75% 68%;           /* #8B5CF6 purple accent */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 234 55% 19%;           /* #1A1F47 */
+    --input: 234 55% 19%;
+    --ring: 232 100% 65%;
+    --radius: 0.75rem;
+    --gold: 43 68% 52%;
+    --cyan: 197 74% 50%;
+    --purple: 270 75% 68%;
+    --body-text: 232 28% 64%;        /* #7A80A8 */
+    --success: 158 52% 50%;          /* #4CB891 */
+  }
+}
+
+@layer base {
+  * { @apply border-border; box-sizing: border-box; }
+  html { overflow-x: hidden; }
+  body {
+    @apply bg-background text-foreground;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+}
+
+@layer utilities {
+  /* — Gradient text — */
+  .text-gradient {
+    background: linear-gradient(135deg, #22B5DE 0%, #8B5CF6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-blue {
+    background: linear-gradient(135deg, #5266FF 0%, #22B5DE 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .text-gradient-purple {
+    background: linear-gradient(135deg, #8B5CF6 0%, #5266FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* — Background gradients — */
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, #5266FF 0%, #3E50E0 100%);
+  }
+  .bg-gradient-cyan {
+    background: linear-gradient(135deg, #22B5DE 0%, #5266FF 100%);
+  }
+
+  /* — Glow effects — */
+  .glow-primary {
+    box-shadow: 0 0 30px rgba(82, 102, 255, 0.35), 0 0 60px rgba(82, 102, 255, 0.15);
+  }
+  .glow-cyan {
+    box-shadow: 0 0 30px rgba(34, 181, 222, 0.35), 0 0 60px rgba(34, 181, 222, 0.12);
+  }
+  .card-glow {
+    box-shadow: 0 4px 24px rgba(82, 102, 255, 0.12), 0 1px 4px rgba(0,0,0,0.4);
+    transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+  }
+  .card-glow:hover {
+    box-shadow: 0 8px 40px rgba(82, 102, 255, 0.25), 0 2px 8px rgba(0,0,0,0.5);
+  }
+
+  /* — Section number marker — */
+  .section-number {
+    @apply text-xs font-bold tracking-[0.2em] uppercase text-muted-foreground;
+  }
+
+  /* — Animated ring for stats — */
+  @keyframes ring-spin {
+    from { stroke-dashoffset: 280; }
+    to   { stroke-dashoffset: 70;  }
+  }
+  .ring-animate {
+    animation: ring-spin 1.8s ease-out forwards;
+  }
+
+  /* — Float keyframe — */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50%       { transform: translateY(-10px); }
+  }
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50%       { transform: translateY(-14px) rotate(3deg); }
+  }
+  @keyframes pulse-ring {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50%       { opacity: 0.6; transform: scale(1.08); }
+  }
+  @keyframes shimmer {
+    0%   { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+
+  /* — Gradient border card — */
+  .gradient-border {
+    position: relative;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(82,102,255,0.5), transparent 60%);
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gradient-border:hover::before {
+    opacity: 1;
+  }
+
+  /* — Process timeline connector — */
+  .timeline-dot {
+    @apply w-3 h-3 rounded-full bg-gradient-primary flex-shrink-0;
+    box-shadow: 0 0 0 4px rgba(82, 102, 255, 0.15), 0 0 12px rgba(82, 102, 255, 0.4);
+  }
+  .timeline-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #5266FF 0%, #22B5DE 100%);
+    opacity: 0.4;
+  }
+
+  /* — Hide scrollbar on filter tabs — */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
