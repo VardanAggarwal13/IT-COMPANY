@@ -1,7 +1,7 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ExternalLink, Github, ArrowRight, ChevronDown, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import Link from 'next/link';
 import Card from '@/components/ui/Card';
 import PageHero from '@/components/ui/PageHero';
@@ -95,23 +95,6 @@ export default function PortfolioClient({ initialProjects }) {
                   <Card className="overflow-hidden group hover:border-primary/40 hover:-translate-y-1 transition-all duration-300">
                     <div className="relative aspect-video overflow-hidden bg-muted">
                       <img src={project.imageLink} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                      {/* Hover overlay — desktop only (hidden on touch devices) */}
-                      <div className="hidden sm:flex absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-end p-5">
-                        <div className="flex gap-2">
-                          {project.liveLink && (
-                            <a href={project.liveLink} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
-                              className="flex items-center gap-1.5 px-4 py-2 bg-gradient-primary text-white text-xs font-semibold rounded-lg hover:opacity-90 transition-opacity">
-                              <ExternalLink size={13} /> Live Demo
-                            </a>
-                          )}
-                          {project.githubLink && (
-                            <a href={project.githubLink} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
-                              className="flex items-center gap-1.5 px-4 py-2 bg-card border border-border text-white text-xs font-medium rounded-lg">
-                              <Github size={13} /> Code
-                            </a>
-                          )}
-                        </div>
-                      </div>
                       {project.category && (
                         <div className="absolute top-4 left-4">
                           <span className="px-3 py-1 bg-background/80 backdrop-blur-sm border border-border text-foreground text-xs font-semibold rounded-lg">{project.category}</span>
@@ -126,23 +109,6 @@ export default function PortfolioClient({ initialProjects }) {
                           <span key={t} className="text-xs px-2.5 py-1 bg-muted border border-border rounded-lg text-muted-foreground">{t}</span>
                         ))}
                       </div>
-                      {/* Mobile-visible action buttons (always shown on touch screens) */}
-                      {(project.liveLink || project.githubLink) && (
-                        <div className="flex gap-2 mb-4 sm:hidden">
-                          {project.liveLink && (
-                            <a href={project.liveLink} target="_blank" rel="noopener noreferrer"
-                              className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-primary text-white text-xs font-semibold rounded-lg">
-                              <ExternalLink size={12} /> Live Demo
-                            </a>
-                          )}
-                          {project.githubLink && (
-                            <a href={project.githubLink} target="_blank" rel="noopener noreferrer"
-                              className="flex items-center gap-1.5 px-3 py-1.5 bg-muted border border-border text-foreground text-xs font-medium rounded-lg">
-                              <Github size={12} /> Code
-                            </a>
-                          )}
-                        </div>
-                      )}
                       <Link href="#" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:gap-2.5 transition-all duration-200">
                         View Case Study <ArrowRight size={12} />
                       </Link>
