@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, Users, Heart, Code, Shield, TrendingUp, Lightbulb, Linkedin, CheckCircle } from 'lucide-react';
+import { ArrowRight, Heart, Code, Shield, TrendingUp, Lightbulb, CheckCircle } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import PageHero from '@/components/ui/PageHero';
@@ -7,53 +7,16 @@ import CTASection from '@/components/ui/CTASection';
 import SectionBadge from '@/components/ui/SectionBadge';
 
 export const metadata = {
-  title: 'About Us — Our Story, Mission & Team',
-  description: 'Meet the DevsFusion team — senior engineers and designers who have delivered 50+ enterprise software projects. Learn about our mission, values, and how we work.',
+  title: 'About Us | Expert Software Development Team Since 2016',
+  description: 'Smartvings is a senior-engineer-only software & IT company founded in 2016. Meet the team behind 50+ enterprise projects across FinTech, HealthTech, SaaS & e-commerce. 99% client retention.',
   openGraph: {
-    title: 'About DevsFusion | Enterprise Software Development Team',
-    description: 'Senior engineers and designers delivering enterprise software since 2016. 50+ projects, 99% client retention.',
+    title: 'About Smartvings | Expert Software Development & IT Services Team',
+    description: 'Senior engineers delivering enterprise software since 2016. 10+ years · 50+ projects · 99% client retention.',
+    url: 'https://smartvings.com/about',
   },
-  alternates: { canonical: 'https://devsfusion.com/about' },
+  alternates: { canonical: 'https://smartvings.com/about' },
 };
 
-const team = [
-  {
-    name: 'AnmolDeep Singh',
-    role: 'CEO & Founder',
-    bio: 'Visionary leader with 10+ years of experience building and scaling tech-driven businesses. Drives company strategy, client relationships and long-term growth across software and digital marketing.',
-    initial: 'A',
-    color: 'from-primary to-accent',
-    skills: ['Leadership', 'Strategy', 'Growth'],
-    linkedin: '#',
-  },
-  {
-    name: 'Vardan Aggarwal',
-    role: 'CTO & Lead Architect',
-    bio: 'Expert in full-stack architecture and modern UI/UX. Leads all technical decisions, ensuring every product is scalable, secure and built to the highest engineering standards.',
-    initial: 'V',
-    color: 'from-cyan to-primary',
-    skills: ['Docker', 'Redis', 'AWS', 'System Design'],
-    linkedin: '#',
-  },
-  {
-    name: 'Paramjeet Singh',
-    role: 'Business Development Manager',
-    bio: 'Drives new partnerships, client acquisition and revenue growth. Bridges the gap between client needs and our delivery team to ensure every engagement starts on the right foot.',
-    initial: 'P',
-    color: 'from-green-500 to-cyan',
-    skills: ['Client Relations', 'Sales', 'Strategy'],
-    linkedin: '#',
-  },
-  {
-    name: 'Karan Dhami',
-    role: 'Lead Video Editor & Creative Head',
-    bio: 'Leads all video production, editing and creative content strategy. Specialises in short-form reels, brand storytelling, motion graphics and ad creatives that drive real engagement.',
-    initial: 'K',
-    color: 'from-violet-500 to-pink-500',
-    skills: ['Premiere Pro', 'After Effects', 'Content Strategy'],
-    linkedin: '#',
-  },
-];
 
 const values = [
   { icon: <Code size={22} />, bg: 'bg-primary/10', color: 'text-primary', title: 'Engineering Excellence', desc: 'We write clean, maintainable, documented code. No shortcuts, no technical debt passed on to clients.' },
@@ -91,15 +54,15 @@ export default function About() {
         badge="Our Story"
         align="center"
         title={<>Built by Engineers, <span className="text-gradient">For Businesses</span></>}
-        subtitle="DevsFusion was founded with one mission: to build digital products that actually move the needle for businesses. We are engineers who care deeply about craft, quality, and real-world impact."
+        subtitle="Smartvings was founded with one mission: to build digital products that actually move the needle for businesses. We are engineers who care deeply about craft, quality, and real-world impact."
       />
 
       {/* Stats */}
-      <section className="py-16 px-4 sm:px-6 bg-muted/20 border-y border-border">
+      <section className="py-10 md:py-16 px-4 sm:px-6 bg-muted/20 border-y border-border">
         <div className="container mx-auto max-w-7xl">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
             {stats.map((s, i) => (
-              <div key={i} className="text-center p-6 bg-card border border-border rounded-2xl hover:border-primary/30 transition-colors">
+              <div key={i} className="text-center p-4 sm:p-6 bg-card border border-border rounded-2xl hover:border-primary/30 transition-colors">
                 <p className={`text-3xl font-bold mb-1 ${s.color}`}>{s.value}</p>
                 <p className="text-sm text-muted-foreground">{s.label}</p>
               </div>
@@ -109,9 +72,9 @@ export default function About() {
       </section>
 
       {/* Mission */}
-      <section className="py-24 px-4 sm:px-6">
+      <section className="py-16 md:py-24 px-4 sm:px-6">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
             <div>
               <SectionBadge className="mb-6"><Lightbulb size={12} /> Our Mission</SectionBadge>
               <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-6">We Turn Complex Problems Into <span className="text-gradient">Elegant Solutions</span></h2>
@@ -146,9 +109,9 @@ export default function About() {
       </section>
 
       {/* Values */}
-      <section className="py-24 px-4 sm:px-6 bg-muted/20 border-y border-border">
+      <section className="py-16 md:py-24 px-4 sm:px-6 bg-muted/20 border-y border-border">
         <div className="container mx-auto max-w-7xl">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 md:mb-16">
             <SectionBadge className="mb-5">Values</SectionBadge>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">What We Stand For</h2>
             <p className="text-body max-w-2xl mx-auto">The principles that guide every decision, every project, and every line of code we write.</p>
@@ -168,9 +131,9 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section className="py-24 px-4 sm:px-6">
+      <section className="py-16 md:py-24 px-4 sm:px-6">
         <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10 md:mb-16">
             <SectionBadge className="mb-5">Journey</SectionBadge>
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Our Journey</h2>
             <p className="text-body">From a small freelance team to a full-service enterprise software studio</p>
@@ -180,7 +143,7 @@ export default function About() {
             <div className="space-y-6">
               {milestones.map((m, i) => (
                 <div key={i} className="flex gap-4 sm:gap-8 items-start">
-                  <div className="flex-shrink-0 w-16 h-16 bg-gradient-primary rounded-xl flex items-center justify-center relative z-10 shadow-lg shadow-primary/25">
+                  <div className="flex-shrink-0 w-12 h-12 sm:w-16 sm:h-16 bg-gradient-primary rounded-xl flex items-center justify-center relative z-10 shadow-lg shadow-primary/25">
                     <span className="text-xs font-bold text-white">{m.year}</span>
                   </div>
                   <Card className="flex-1 p-5 hover:border-primary/30 transition-colors">
@@ -194,34 +157,29 @@ export default function About() {
         </div>
       </section>
 
-      {/* Team */}
-      <section className="py-24 px-4 sm:px-6 bg-muted/20 border-y border-border">
+      {/* Why Choose Us */}
+      <section className="py-16 md:py-24 px-4 sm:px-6 bg-muted/20 border-y border-border">
         <div className="container mx-auto max-w-7xl">
-          <div className="text-center mb-16">
-            <SectionBadge className="mb-5"><Users size={12} /> The Team</SectionBadge>
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">People Behind the Products</h2>
-            <p className="text-body max-w-2xl mx-auto">A small, focused team of senior engineers, designers, and strategists — each with deep expertise in their domain.</p>
+          <div className="text-center mb-10 md:mb-16">
+            <SectionBadge className="mb-5">Why Us</SectionBadge>
+            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">Why Businesses Choose <span className="text-gradient">Smartvings</span></h2>
+            <p className="text-body max-w-2xl mx-auto">We are not just another agency. Here is what sets us apart from the competition.</p>
           </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {team.map((m) => (
-              <Card key={m.name} className="p-7 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                <div className="flex items-start justify-between mb-5">
-                  <div className={`w-14 h-14 bg-gradient-to-br ${m.color} rounded-2xl flex items-center justify-center text-xl font-bold text-white shadow-lg flex-shrink-0`}>
-                    {m.initial}
-                  </div>
-                  <a href={m.linkedin} aria-label={`${m.name} on LinkedIn`}
-                    className="w-8 h-8 bg-muted border border-border rounded-lg flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/40 transition-all">
-                    <Linkedin size={14} />
-                  </a>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              { icon: <Shield size={22} />, bg: 'bg-primary/10', color: 'text-primary', title: 'Senior-Only Execution', desc: 'Every project is handled by senior engineers and specialists — no juniors, no outsourcing, no handoffs to inexperienced staff.' },
+              { icon: <CheckCircle size={22} />, bg: 'bg-cyan/10', color: 'text-cyan', title: 'No-Surprise Delivery', desc: 'Honest timelines, transparent pricing, and weekly demos. You always know exactly where your project stands.' },
+              { icon: <TrendingUp size={22} />, bg: 'bg-green-400/10', color: 'text-green-400', title: 'Built to Scale', desc: 'We architect every solution for growth from day one — clean code, solid infrastructure, and zero technical debt passed on.' },
+              { icon: <Lightbulb size={22} />, bg: 'bg-yellow-400/10', color: 'text-yellow-400', title: 'Domain Expertise', desc: 'Deep experience across FinTech, HealthTech, SaaS, e-commerce and digital marketing — we understand your industry.' },
+              { icon: <Heart size={22} />, bg: 'bg-red-500/10', color: 'text-red-400', title: 'Full Ownership', desc: 'We treat your product like our own. Your success is our success — not a cliché, it is genuinely how we operate.' },
+              { icon: <Code size={22} />, bg: 'bg-purple-400/10', color: 'text-purple-400', title: 'End-to-End Service', desc: 'From strategy and design to development, marketing and maintenance — one team, one vision, zero coordination overhead.' },
+            ].map((item) => (
+              <Card key={item.title} className="p-7 hover:border-primary/30 hover:-translate-y-1 transition-all duration-300">
+                <div className={`w-12 h-12 ${item.bg} rounded-xl flex items-center justify-center mb-5`}>
+                  <span className={item.color}>{item.icon}</span>
                 </div>
-                <h3 className="font-bold text-foreground mb-0.5">{m.name}</h3>
-                <p className="text-xs text-primary mb-3 font-semibold">{m.role}</p>
-                <p className="text-xs text-body leading-relaxed mb-4 flex-1">{m.bio}</p>
-                <div className="flex flex-wrap gap-1.5 pt-4 border-t border-border">
-                  {m.skills.map(s => (
-                    <span key={s} className="text-[10px] px-2 py-0.5 bg-muted border border-border rounded-md text-muted-foreground font-mono">{s}</span>
-                  ))}
-                </div>
+                <h3 className="font-semibold text-foreground mb-2">{item.title}</h3>
+                <p className="text-sm text-body leading-relaxed">{item.desc}</p>
               </Card>
             ))}
           </div>

@@ -1,6 +1,6 @@
 'use client';
-import { useState } from 'react';
-import { Mail, Phone, MapPin, Twitter, Github, Linkedin, Send, CheckCircle, ChevronDown } from 'lucide-react';
+import { useState, useRef, useEffect } from 'react';
+import { Mail, Phone, MapPin, Twitter, Github, Linkedin, Send, CheckCircle, ChevronDown, Plus, Clock } from 'lucide-react';
 import Card from '@/components/ui/Card';
 
 const faqs = [
@@ -13,20 +13,104 @@ const faqs = [
 ];
 
 const socials = [
-  { Icon: Twitter, href: '#', label: 'Twitter' },
-  { Icon: Github, href: '#', label: 'GitHub' },
+  { Icon: Twitter,  href: '#', label: 'Twitter' },
+  { Icon: Github,   href: '#', label: 'GitHub' },
   { Icon: Linkedin, href: '#', label: 'LinkedIn' },
 ];
 
-const initialForm = {
-  name: '', email: '', message: '', company: '', companyVision: '',
-  service: '', budget: '', timeline: '',
-};
+const DEFAULT_SERVICES = [
+  'Custom Software Development', 'SaaS Development', 'Web / Mobile Apps',
+  'UI/UX Design', 'Cloud & DevOps', 'AI & Automation', 'IT Consulting',
+  'Social Media Marketing', 'Performance Marketing', 'Video Editing',
+];
+const DEFAULT_BUDGETS = [
+  'Below $5,000', '$5,000 – $15,000', '$15,000 – $50,000',
+  '$50,000 – $100,000', '$100,000+',
+];
+const DEFAULT_TIMELINES = [
+  'ASAP / Urgent', '1–3 months', '3–6 months', '6–12 months', 'Flexible / Not sure yet',
+];
 
+const initialForm = { name: '', email: '', message: '', company: '', companyVision: '', service: '', budget: '', timeline: '' };
 const inputClass = "w-full px-4 py-3 bg-muted/60 border border-border rounded-xl text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:border-primary/60 focus:bg-muted/80 transition-all duration-200";
+const labelClass = "block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5";
+
+/* ── Dynamic select with custom-option support ── */
+function DynamicSelect({ name, value, onChange, defaultOptions, placeholder }) {
+  const [options, setOptions]       = useState(defaultOptions);
+  const [open, setOpen]             = useState(false);
+  const [customInput, setCustomInput] = useState('');
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const handler = e => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
+  }, []);
+
+  const select = opt => {
+    onChange({ target: { name, value: opt } });
+    setOpen(false);
+  };
+
+  const addCustom = () => {
+    const val = customInput.trim();
+    if (!val) return;
+    if (!options.includes(val)) setOptions(o => [...o, val]);
+    select(val);
+    setCustomInput('');
+  };
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen(o => !o)}
+        className="w-full px-4 py-3 bg-muted/60 border border-border rounded-xl text-sm text-left flex items-center justify-between hover:border-primary/40 focus:outline-none focus:border-primary/60 transition-all duration-200"
+      >
+        <span className={value ? 'text-foreground' : 'text-muted-foreground'}>{value || placeholder}</span>
+        <ChevronDown size={16} className={`text-muted-foreground flex-shrink-0 transition-transform duration-200 ${open ? 'rotate-180 text-primary' : ''}`} />
+      </button>
+
+      {open && (
+        <div className="absolute z-50 w-full mt-1.5 bg-card border border-border rounded-xl shadow-2xl shadow-black/30 overflow-hidden">
+          <div className="max-h-52 overflow-y-auto">
+            {options.map(opt => (
+              <button
+                key={opt} type="button" onClick={() => select(opt)}
+                className={`w-full text-left px-4 py-2.5 text-sm transition-colors ${
+                  value === opt
+                    ? 'text-primary font-semibold bg-primary/8'
+                    : 'text-foreground hover:bg-muted/60'
+                }`}
+              >
+                {opt}
+              </button>
+            ))}
+          </div>
+          <div className="border-t border-border p-2 flex gap-2 bg-muted/30">
+            <input
+              value={customInput}
+              onChange={e => setCustomInput(e.target.value)}
+              onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
+              placeholder="Add your own option…"
+              className="flex-1 px-3 py-2 bg-background border border-border rounded-lg text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/60 transition-all"
+            />
+            <button
+              type="button" onClick={addCustom}
+              className="flex items-center gap-1 px-3 py-2 bg-primary text-white text-xs font-semibold rounded-lg hover:opacity-90 active:scale-95 transition-all"
+            >
+              <Plus size={13} /> Add
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ContactForm() {
-  const [form, setForm] = useState(initialForm);
+  const [form, setForm]     = useState(initialForm);
   const [status, setStatus] = useState('idle');
   const [openFaq, setOpenFaq] = useState(null);
 
@@ -47,48 +131,77 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="min-h-screen pt-24 sm:pt-28 pb-16 sm:pb-24 px-4 sm:px-6">
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/5 rounded-full blur-[160px] pointer-events-none" />
+    <div className="relative overflow-hidden pt-20 sm:pt-28 pb-12 sm:pb-20 md:pb-24 px-4 sm:px-6">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(800px,100vw)] h-[400px] bg-primary/5 rounded-full blur-[160px] pointer-events-none" />
 
       <div className="container mx-auto max-w-7xl relative">
-        <div className="mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 border border-primary/25 rounded-full mb-6">
+
+        {/* Hero heading */}
+        <div className="mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 border border-primary/25 rounded-full mb-5">
             <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
             <span className="text-xs font-semibold text-primary tracking-widest uppercase">Get In Touch</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4">
-            Let&apos;s Discuss<br />
-            <span className="text-gradient">Your Project</span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold text-foreground mb-4">
+            Let&apos;s Discuss <span className="text-gradient">Your Project</span>
           </h1>
-          <p className="text-body text-base sm:text-lg max-w-lg">Tell us about your project and we&apos;ll get back to you within 24 hours with a detailed proposal.</p>
+          <p className="text-body text-base sm:text-lg max-w-lg">
+            Tell us about your project and we&apos;ll get back to you within 24 hours with a detailed proposal.
+          </p>
         </div>
 
-        <div className="grid lg:grid-cols-[1fr_2fr] gap-10">
-          {/* Left — info */}
-          <div className="space-y-5">
-            {[
-              { icon: <Mail size={18} />, label: 'Email Us', value: 'contact.devsfusion@gmail.com', href: 'mailto:contact.devsfusion@gmail.com', color: 'text-primary', bg: 'bg-primary/10', border: 'border-primary/20' },
-              { icon: <Phone size={18} />, label: 'Call Us', value: '+91 (183) 523-4987', href: 'tel:+911835234987', color: 'text-cyan', bg: 'bg-cyan/10', border: 'border-cyan/20' },
-              { icon: <MapPin size={18} />, label: 'Location', value: 'New York, USA', href: null, color: 'text-purple', bg: 'bg-purple/10', border: 'border-purple/20' },
-            ].map(item => (
-              <Card key={item.label} className="p-5 hover:border-primary/30 transition-colors group">
-                <div className="flex items-center gap-4">
-                  <div className={`w-10 h-10 ${item.bg} border ${item.border} rounded-xl flex items-center justify-center flex-shrink-0`}>
-                    <span className={item.color}>{item.icon}</span>
-                  </div>
-                  <div>
-                    <p className="text-xs text-muted-foreground mb-0.5">{item.label}</p>
-                    {item.href
-                      ? <a href={item.href} className={`text-sm font-semibold ${item.color} hover:underline`}>{item.value}</a>
-                      : <p className="text-sm font-semibold text-foreground">{item.value}</p>}
-                  </div>
-                </div>
-              </Card>
-            ))}
+        {/* Main grid */}
+        <div className="grid lg:grid-cols-[380px_1fr] gap-8 items-start">
 
-            <Card className="p-5">
-              <p className="text-xs text-muted-foreground uppercase tracking-wider mb-4">Follow Us</p>
-              <div className="flex gap-2">
+          {/* ── Left panel ── */}
+          <div className="lg:sticky lg:top-28 flex flex-col gap-4">
+
+            {/* Contact info card */}
+            <Card className="p-6 overflow-hidden relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent pointer-events-none" />
+              <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-5">Contact Info</h3>
+              <div className="space-y-4">
+                {[
+                  { Icon: Mail,   label: 'Email Us',   value: 'contact@smartvings.com', href: 'mailto:contact@smartvings.com', color: 'text-primary',  bg: 'bg-primary/10', border: 'border-primary/20' },
+                  { Icon: Phone,  label: 'Call Us',    value: '+91 (183) 523-4987',     href: 'tel:+911835234987',            color: 'text-cyan',    bg: 'bg-cyan/10',    border: 'border-cyan/20' },
+                  { Icon: MapPin, label: 'Location',   value: 'New York, USA',          href: null,                           color: 'text-purple',  bg: 'bg-purple/10',  border: 'border-purple/20' },
+                ].map(({ Icon, label, value, href, color, bg, border }) => (
+                  <div key={label} className="flex items-center gap-4">
+                    <div className={`w-10 h-10 ${bg} border ${border} rounded-xl flex items-center justify-center flex-shrink-0`}>
+                      <Icon size={17} className={color} />
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-0.5">{label}</p>
+                      {href
+                        ? <a href={href} className={`text-sm font-semibold ${color} hover:underline`}>{value}</a>
+                        : <p className="text-sm font-semibold text-foreground">{value}</p>}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </Card>
+
+            {/* Hours card */}
+            <Card className="p-6">
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 bg-green-500/10 border border-green-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Clock size={17} className="text-green-400" />
+                </div>
+                <div>
+                  <p className="text-xs text-muted-foreground">Working Hours</p>
+                  <p className="text-sm font-semibold text-foreground">Mon – Fri, 9 AM – 7 PM IST</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse flex-shrink-0" />
+                <span className="text-xs text-green-400 font-semibold">Currently accepting new clients</span>
+              </div>
+            </Card>
+
+            {/* Social card */}
+            <Card className="p-6">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4 text-center lg:text-left">Follow Us</p>
+              <div className="flex gap-2.5 justify-center lg:justify-start">
                 {socials.map(({ Icon, href, label }) => (
                   <a key={label} href={href} aria-label={label}
                     className="w-10 h-10 bg-muted border border-border rounded-xl flex items-center justify-center text-body hover:text-primary hover:border-primary/40 hover:bg-primary/5 transition-all duration-200">
@@ -97,19 +210,10 @@ export default function ContactForm() {
                 ))}
               </div>
             </Card>
-
-            <Card className="p-5 bg-primary/5 border-primary/20">
-              <div className="flex items-center gap-2.5 mb-2">
-                <div className="w-2 h-2 bg-success rounded-full animate-pulse" />
-                <p className="text-xs font-bold text-success uppercase tracking-wider">Available for Projects</p>
-              </div>
-              <p className="text-sm font-semibold text-foreground">Currently accepting new clients</p>
-              <p className="text-xs text-body mt-1">Limited spots for Q3 2025 — apply early.</p>
-            </Card>
           </div>
 
-          {/* Right — form */}
-          <Card className="p-5 sm:p-8 md:p-10">
+          {/* ── Right: form ── */}
+          <Card className="p-6 sm:p-8 md:p-10">
             {status === 'success' ? (
               <div className="py-20 text-center">
                 <div className="w-20 h-20 bg-success/10 border border-success/25 rounded-full flex items-center justify-center mx-auto mb-6">
@@ -129,74 +233,60 @@ export default function ContactForm() {
                   <p className="text-sm text-body">Fill in the form and we&apos;ll get back to you shortly.</p>
                 </div>
 
+                {/* Name + Email */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Full Name *</label>
+                    <label className={labelClass}>Full Name *</label>
                     <input required name="name" value={form.name} onChange={handleChange} placeholder="Your name" className={inputClass} />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Work Email *</label>
+                    <label className={labelClass}>Work Email *</label>
                     <input required name="email" type="email" value={form.email} onChange={handleChange} placeholder="you@company.com" className={inputClass} />
                   </div>
                 </div>
 
+                {/* Company + Vision */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Company Name</label>
+                    <label className={labelClass}>Company Name</label>
                     <input name="company" value={form.company} onChange={handleChange} placeholder="Company name" className={inputClass} />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Company Vision</label>
+                    <label className={labelClass}>Company Vision</label>
                     <input name="companyVision" value={form.companyVision} onChange={handleChange} placeholder="Your company vision" className={inputClass} />
                   </div>
                 </div>
 
+                {/* Service + Budget */}
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Select Service</label>
-                    <select name="service" value={form.service} onChange={handleChange} className={inputClass}>
-                      <option value="">Select a service</option>
-                      <option>Custom Software Development</option>
-                      <option>SaaS Development</option>
-                      <option>Web / Mobile Apps</option>
-                      <option>UI/UX Design</option>
-                      <option>Cloud &amp; DevOps</option>
-                      <option>AI &amp; Automation</option>
-                      <option>Social Media Marketing</option>
-                      <option>Social Media Management</option>
-                      <option>Digital Marketing</option>
-                      <option>Performance Marketing (Meta &amp; Google Ads)</option>
-                      <option>Video Creation &amp; Editing</option>
-                      <option>IT Consulting</option>
-                    </select>
+                    <label className={labelClass}>Select Service</label>
+                    <DynamicSelect
+                      name="service" value={form.service} onChange={handleChange}
+                      defaultOptions={DEFAULT_SERVICES} placeholder="Select a service"
+                    />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Select Budget</label>
-                    <select name="budget" value={form.budget} onChange={handleChange} className={inputClass}>
-                      <option value="">Select budget range</option>
-                      <option>Below $5,000</option>
-                      <option>$5,000 – $15,000</option>
-                      <option>$15,000 – $50,000</option>
-                      <option>$50,000 – $100,000</option>
-                      <option>$100,000+</option>
-                    </select>
+                    <label className={labelClass}>Select Budget</label>
+                    <DynamicSelect
+                      name="budget" value={form.budget} onChange={handleChange}
+                      defaultOptions={DEFAULT_BUDGETS} placeholder="Select budget range"
+                    />
                   </div>
                 </div>
 
+                {/* Timeline */}
                 <div>
-                  <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Timeline</label>
-                  <select name="timeline" value={form.timeline} onChange={handleChange} className={inputClass}>
-                    <option value="">Select timeline</option>
-                    <option>ASAP / Urgent</option>
-                    <option>1–3 months</option>
-                    <option>3–6 months</option>
-                    <option>6–12 months</option>
-                    <option>Flexible / Not sure yet</option>
-                  </select>
+                  <label className={labelClass}>Timeline</label>
+                  <DynamicSelect
+                    name="timeline" value={form.timeline} onChange={handleChange}
+                    defaultOptions={DEFAULT_TIMELINES} placeholder="Select timeline"
+                  />
                 </div>
 
+                {/* Message */}
                 <div>
-                  <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Tell us about your project *</label>
+                  <label className={labelClass}>Tell us about your project *</label>
                   <textarea required name="message" value={form.message} onChange={handleChange} rows={5}
                     placeholder="Describe your project goals, requirements, and any specific features you need..."
                     className={`${inputClass} resize-none`} />
@@ -219,7 +309,7 @@ export default function ContactForm() {
           </Card>
         </div>
 
-        {/* FAQ section */}
+        {/* FAQ */}
         <div className="mt-20">
           <div className="text-center mb-10">
             <h2 className="text-3xl font-bold text-foreground mb-3">Frequently Asked <span className="text-gradient">Questions</span></h2>
@@ -227,16 +317,13 @@ export default function ContactForm() {
           </div>
           <div className="max-w-3xl mx-auto space-y-3">
             {faqs.map((faq, i) => (
-              <div key={i} className="border border-border rounded-2xl bg-card overflow-hidden transition-all duration-200 hover:border-primary/30">
+              <div key={i} className="border border-border rounded-2xl bg-card overflow-hidden hover:border-primary/30 transition-colors">
                 <button
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full flex items-center justify-between px-6 py-5 text-left"
                 >
                   <span className="font-semibold text-foreground text-sm">{faq.q}</span>
-                  <ChevronDown
-                    size={18}
-                    className={`text-muted-foreground flex-shrink-0 ml-4 transition-transform duration-200 ${openFaq === i ? 'rotate-180 text-primary' : ''}`}
-                  />
+                  <ChevronDown size={18} className={`text-muted-foreground flex-shrink-0 ml-4 transition-transform duration-200 ${openFaq === i ? 'rotate-180 text-primary' : ''}`} />
                 </button>
                 {openFaq === i && (
                   <div className="px-6 pb-5">

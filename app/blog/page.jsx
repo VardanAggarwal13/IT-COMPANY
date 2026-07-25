@@ -10,13 +10,14 @@ import { connectDB } from '@/lib/db';
 import Post from '@/models/Post';
 
 export const metadata = {
-  title: 'Blog — Software Development Insights & Tech Trends',
-  description: 'Insights on software development, SaaS architecture, cloud, AI automation and digital transformation from the DevsFusion engineering team.',
+  title: 'Blog | Software Development, IT & Tech Insights',
+  description: 'Expert articles on software development, SaaS architecture, cloud computing, AI automation, DevOps & digital transformation — written by Smartvings\' senior engineering team.',
   openGraph: {
-    title: 'DevsFusion Blog | Software Development & Tech Insights',
-    description: 'Expert articles on software development, SaaS, cloud architecture, and digital transformation.',
+    title: 'Smartvings Blog | Software Development & IT Tech Insights',
+    description: 'In-depth engineering articles on software development, SaaS, cloud, AI & digital transformation by Smartvings engineers.',
+    url: 'https://smartvings.com/blog',
   },
-  alternates: { canonical: 'https://devsfusion.com/blog' },
+  alternates: { canonical: 'https://smartvings.com/blog' },
 };
 
 async function getPosts() {
@@ -30,12 +31,12 @@ async function getPosts() {
 }
 
 const samplePosts = [
-  { _id: '1', title: 'How We Built a Multi-tenant SaaS Platform in 3 Months', slug: 'multi-tenant-saas-3-months', excerpt: 'A detailed breakdown of our architecture decisions, tech stack choices, and the lessons we learned building a production SaaS platform at speed.', category: 'Case Study', tags: ['SaaS', 'Architecture', 'Next.js'], readTime: 8, createdAt: new Date('2024-05-15'), author: 'Abhishek Gupta' },
-  { _id: '2', title: 'Why Most Enterprise Software Projects Fail (And How to Fix It)', slug: 'why-enterprise-projects-fail', excerpt: "After delivering 150+ projects, we've identified the patterns that lead to failure. Here's what we've learned and how to avoid the most common traps.", category: 'Engineering', tags: ['Project Management', 'Enterprise', 'Best Practices'], readTime: 6, createdAt: new Date('2024-04-22'), author: 'DevsFusion Team' },
-  { _id: '3', title: 'Next.js 14 App Router: Production Lessons After 6 Months', slug: 'nextjs-14-app-router-lessons', excerpt: 'We migrated several production apps to Next.js 14 App Router. Here are the real-world lessons, gotchas, and performance wins we discovered.', category: 'Technology', tags: ['Next.js', 'React', 'Performance'], readTime: 10, createdAt: new Date('2024-03-10'), author: 'Vardan Aggarwal' },
-  { _id: '4', title: 'The Right Way to Structure MongoDB for Scale', slug: 'mongodb-structure-for-scale', excerpt: 'Schema design decisions that seem fine at 1,000 users can destroy performance at 100,000. Here is what we have learned from scaling MongoDB in production.', category: 'Database', tags: ['MongoDB', 'Database', 'Performance'], readTime: 7, createdAt: new Date('2024-02-28'), author: 'DevsFusion Team' },
-  { _id: '5', title: 'Building a Design System from Scratch: Our Process', slug: 'building-design-system', excerpt: 'How we create consistent, scalable design systems that developers love to use and clients love to see. Includes our full Figma-to-code workflow.', category: 'Design', tags: ['UI/UX', 'Design System', 'Tailwind'], readTime: 9, createdAt: new Date('2024-01-20'), author: 'DevsFusion Team' },
-  { _id: '6', title: 'DevOps for Startups: CI/CD That Actually Works', slug: 'devops-for-startups', excerpt: 'A practical guide to setting up CI/CD pipelines with GitHub Actions, Docker, and AWS that will serve you from MVP to scale without a dedicated DevOps team.', category: 'DevOps', tags: ['DevOps', 'Docker', 'GitHub Actions', 'AWS'], readTime: 12, createdAt: new Date('2023-12-15'), author: 'Abhishek Gupta' },
+  { _id: '1', title: 'How We Built a Multi-tenant SaaS Platform in 3 Months', slug: 'multi-tenant-saas-3-months', excerpt: 'A detailed breakdown of our architecture decisions, tech stack choices, and the lessons we learned building a production SaaS platform at speed.', category: 'Case Study', tags: ['SaaS', 'Architecture', 'Next.js'], readTime: 8, createdAt: new Date('2024-05-15'), author: 'Smartvings Team' },
+  { _id: '2', title: 'Why Most Enterprise Software Projects Fail (And How to Fix It)', slug: 'why-enterprise-projects-fail', excerpt: "After delivering 150+ projects, we've identified the patterns that lead to failure. Here's what we've learned and how to avoid the most common traps.", category: 'Engineering', tags: ['Project Management', 'Enterprise', 'Best Practices'], readTime: 6, createdAt: new Date('2024-04-22'), author: 'Smartvings Team' },
+  { _id: '3', title: 'Next.js 14 App Router: Production Lessons After 6 Months', slug: 'nextjs-14-app-router-lessons', excerpt: 'We migrated several production apps to Next.js 14 App Router. Here are the real-world lessons, gotchas, and performance wins we discovered.', category: 'Technology', tags: ['Next.js', 'React', 'Performance'], readTime: 10, createdAt: new Date('2024-03-10'), author: 'Smartvings Team' },
+  { _id: '4', title: 'The Right Way to Structure MongoDB for Scale', slug: 'mongodb-structure-for-scale', excerpt: 'Schema design decisions that seem fine at 1,000 users can destroy performance at 100,000. Here is what we have learned from scaling MongoDB in production.', category: 'Database', tags: ['MongoDB', 'Database', 'Performance'], readTime: 7, createdAt: new Date('2024-02-28'), author: 'Smartvings Team' },
+  { _id: '5', title: 'Building a Design System from Scratch: Our Process', slug: 'building-design-system', excerpt: 'How we create consistent, scalable design systems that developers love to use and clients love to see. Includes our full Figma-to-code workflow.', category: 'Design', tags: ['UI/UX', 'Design System', 'Tailwind'], readTime: 9, createdAt: new Date('2024-01-20'), author: 'Smartvings Team' },
+  { _id: '6', title: 'DevOps for Startups: CI/CD That Actually Works', slug: 'devops-for-startups', excerpt: 'A practical guide to setting up CI/CD pipelines with GitHub Actions, Docker, and AWS that will serve you from MVP to scale without a dedicated DevOps team.', category: 'DevOps', tags: ['DevOps', 'Docker', 'GitHub Actions', 'AWS'], readTime: 12, createdAt: new Date('2023-12-15'), author: 'Smartvings Team' },
 ];
 
 const categoryColors = {
@@ -60,12 +61,12 @@ export default async function Blog() {
         subtitle="Real-world lessons on software development, architecture decisions, and building scalable digital products. Written by engineers who build for a living."
       />
 
-      <section className="px-4 sm:px-6 pb-24">
+      <section className="px-4 sm:px-6 pb-16 md:pb-24">
         <div className="container mx-auto max-w-7xl">
           {/* Featured post */}
           {posts.length > 0 && (
             <Link href={`/blog/${posts[0].slug || posts[0]._id}`} className="group block mb-10">
-              <Card className="p-8 md:p-10 group-hover:border-primary/40 group-hover:-translate-y-1 transition-all duration-300">
+              <Card className="p-5 sm:p-8 md:p-10 group-hover:border-primary/40 group-hover:-translate-y-1 transition-all duration-300">
                 <div className="grid md:grid-cols-2 gap-8 items-center">
                   <div>
                     <div className="flex items-center gap-3 mb-5">
@@ -76,7 +77,7 @@ export default async function Blog() {
                     </div>
                     <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4 leading-snug group-hover:text-gradient transition-colors">{posts[0].title}</h2>
                     <p className="text-body leading-relaxed mb-6">{posts[0].excerpt}</p>
-                    <div className="flex items-center gap-5 text-sm">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm">
                       <span className="font-medium text-foreground">{posts[0].author}</span>
                       <span className="flex items-center gap-1.5 text-muted-foreground"><Clock size={13} /> {posts[0].readTime} min read</span>
                       <span className="text-muted-foreground">{new Date(posts[0].createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>

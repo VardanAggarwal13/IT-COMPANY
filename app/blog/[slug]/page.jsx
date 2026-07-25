@@ -18,16 +18,45 @@ async function getPost(slug) {
 
 export async function generateMetadata({ params }) {
   const post = await getPost(params.slug);
-  if (!post) return { title: 'Post Not Found | DevsFusion' };
-  return { title: `${post.title} | DevsFusion Blog`, description: post.excerpt };
+  if (!post) return { title: 'Post Not Found | Smartvings' };
+  return {
+    title: `${post.title} | Smartvings Blog`,
+    description: post.excerpt,
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: 'article',
+      url: `https://smartvings.com/blog/${post.slug}`,
+      images: post.coverImage ? [{ url: post.coverImage, width: 1200, height: 630 }] : [{ url: '/og-image.png', width: 1200, height: 630 }],
+      publishedTime: post.createdAt,
+      authors: [post.author],
+    },
+    twitter: { card: 'summary_large_image', title: post.title, description: post.excerpt },
+    alternates: { canonical: `https://smartvings.com/blog/${post.slug}` },
+  };
 }
 
 export default async function BlogPost({ params }) {
   const post = await getPost(params.slug);
   if (!post) notFound();
 
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: post.title,
+    description: post.excerpt,
+    author: { '@type': 'Person', name: post.author },
+    publisher: { '@type': 'Organization', name: 'Smartvings', url: 'https://smartvings.com', logo: { '@type': 'ImageObject', url: 'https://smartvings.com/images/logo.webp' } },
+    datePublished: post.createdAt,
+    dateModified: post.updatedAt || post.createdAt,
+    url: `https://smartvings.com/blog/${post.slug}`,
+    image: post.coverImage || 'https://smartvings.com/og-image.png',
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://smartvings.com/blog/${post.slug}` },
+  };
+
   return (
-    <div className="min-h-screen pt-32 pb-20 px-6">
+    <div className="min-h-screen pt-28 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <div className="container mx-auto max-w-3xl">
         <Link href="/blog" className="inline-flex items-center gap-2 text-sm text-body hover:text-primary transition-colors mb-10">
           <ArrowLeft size={16} /> Back to Blog
@@ -61,12 +90,12 @@ export default async function BlogPost({ params }) {
           </div>
           <div>
             <p className="font-semibold text-foreground">{post.author}</p>
-            <p className="text-sm text-muted-foreground">DevsFusion Engineering Team</p>
+            <p className="text-sm text-muted-foreground">Smartvings Engineering Team</p>
           </div>
         </Card>
 
         {/* Content */}
-        <article className="prose prose-invert prose-lg max-w-none text-body leading-relaxed
+        <article className="prose prose-invert prose-base sm:prose-lg max-w-none text-body leading-relaxed
           prose-headings:text-foreground prose-headings:font-bold
           prose-h2:text-2xl prose-h3:text-xl
           prose-a:text-primary prose-a:no-underline hover:prose-a:underline

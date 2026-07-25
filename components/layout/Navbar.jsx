@@ -1,8 +1,9 @@
 'use client';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { Menu, X, Zap } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const navLinks = [
   { name: 'Home', path: '/' },
@@ -35,11 +36,11 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-[72px]">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 bg-gradient-primary rounded-xl flex items-center justify-center flex-shrink-0 shadow-lg shadow-primary/40 group-hover:shadow-primary/60 group-hover:scale-105 transition-all duration-200">
-              <Zap size={17} className="text-white" fill="white" />
+            <div className="h-11 w-11 rounded-xl overflow-hidden flex-shrink-0 bg-white shadow-lg shadow-primary/30 group-hover:shadow-primary/50 group-hover:scale-105 transition-all duration-200">
+              <Image src="/images/logo.webp" alt="Smartvings" width={44} height={44} className="w-full h-full object-cover" priority />
             </div>
             <span className="text-[17px] font-bold tracking-tight text-foreground">
-              Devs<span className="text-gradient">Fusion</span>
+              Smart<span className="text-gradient">vings</span>
             </span>
           </Link>
 
@@ -75,7 +76,7 @@ export default function Navbar() {
 
         {/* Mobile menu */}
         {isOpen && (
-          <div className="md:hidden py-5 border-t border-border/50 bg-background/95 backdrop-blur-2xl -mx-6 px-6">
+          <div className="md:hidden py-5 border-t border-border/50 bg-background/95 backdrop-blur-2xl -mx-4 px-4 sm:-mx-6 sm:px-6">
             <div className="flex flex-col gap-1 mb-5">
               {navLinks.map(link => (
                 <Link key={link.path} href={link.path}

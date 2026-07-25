@@ -1,7 +1,8 @@
 'use client';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Zap, Eye, EyeOff, Shield } from 'lucide-react';
+import { Eye, EyeOff, Shield } from 'lucide-react';
+import Image from 'next/image';
 import Card from '@/components/ui/Card';
 
 export default function AdminLogin() {
@@ -25,8 +26,8 @@ export default function AdminLogin() {
       });
       const data = await res.json();
       if (res.ok) {
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('admin', JSON.stringify(data.admin));
+        localStorage.setItem('token', data.data.token);
+        localStorage.setItem('admin', JSON.stringify(data.data.admin));
         router.push('/admin/dashboard');
       } else {
         setError(data.message || 'Invalid credentials.');
@@ -49,11 +50,11 @@ export default function AdminLogin() {
         {/* Logo */}
         <div className="flex justify-center mb-8">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary/30">
-              <Zap size={20} className="text-white" fill="white" />
+            <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-lg shadow-primary/30 flex-shrink-0">
+              <Image src="/images/logo.webp" alt="Smartvings" width={40} height={40} className="w-full h-full object-cover" priority />
             </div>
             <span className="text-2xl font-bold text-foreground">
-              Devs<span className="text-gradient">Fusion</span>
+              Smart<span className="text-gradient">vings</span>
             </span>
           </div>
         </div>
@@ -72,7 +73,7 @@ export default function AdminLogin() {
             <div>
               <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Email Address</label>
               <input type="email" name="email" required value={formData.email} onChange={handleChange}
-                className={inputClass} placeholder="admin@devsfusion.com" />
+                className={inputClass} placeholder="admin@smartvings.com" />
             </div>
             <div>
               <label className="block text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">Password</label>
@@ -100,7 +101,7 @@ export default function AdminLogin() {
         </Card>
 
         <p className="text-center text-xs text-muted-foreground mt-6">
-          Protected admin area · DevsFusion CMS
+          Protected admin area · Smartvings CMS
         </p>
       </div>
     </div>

@@ -8,7 +8,7 @@ const postSchema = new mongoose.Schema({
   coverImage: { type: String, trim: true, default: '' },
   tags: { type: [String], default: [] },
   category: { type: String, trim: true, default: 'Technology' },
-  author: { type: String, trim: true, default: 'DevsFusion Team' },
+  author: { type: String, trim: true, default: 'Smartvings Team' },
   published: { type: Boolean, default: false },
   featured: { type: Boolean, default: false },
   readTime: { type: Number, default: 5 },

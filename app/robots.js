@@ -7,7 +7,7 @@ export default function robots() {
         disallow: ['/admin/', '/api/'],
       },
     ],
-    sitemap: 'https://devsfusion.com/sitemap.xml',
-    host: 'https://devsfusion.com',
+    sitemap: 'https://smartvings.com/sitemap.xml',
+    host: 'https://smartvings.com',
   };
 }

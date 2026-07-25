@@ -1,4 +1,4 @@
-const BASE_URL = 'https://devsfusion.com';
+const BASE_URL = 'https://smartvings.com';
 
 export default function sitemap() {
   const now = new Date().toISOString();

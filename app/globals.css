@@ -35,13 +35,11 @@
 
 @layer base {
   * { @apply border-border; box-sizing: border-box; }
-  html { overflow-x: hidden; }
   body {
     @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "rlig" 1, "calt" 1;
-    overflow-x: hidden;
   }
   h1, h2, h3, h4, h5, h6 {
     letter-spacing: -0.025em;
@@ -155,14 +153,5 @@
     height: 2px;
     background: linear-gradient(90deg, #5266FF 0%, #22B5DE 100%);
     opacity: 0.4;
-  }
-
-  /* — Hide scrollbar on filter tabs — */
-  .scrollbar-hide {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-  .scrollbar-hide::-webkit-scrollbar {
-    display: none;
   }
 }

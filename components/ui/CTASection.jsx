@@ -3,9 +3,9 @@ import { ArrowRight } from 'lucide-react';
 import Button from './Button';
 
 const CTASection = ({ title, titleGradient, description, buttonText = 'Get in Touch', href = '/contact', secondaryText, secondaryHref, className = '' }) => (
-  <section className={`py-16 sm:py-24 px-4 sm:px-6 ${className}`}>
+  <section className={`py-12 sm:py-16 md:py-24 px-4 sm:px-6 ${className}`}>
     <div className="container mx-auto max-w-5xl">
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 via-card to-accent/10 border border-primary/20 px-5 py-10 sm:px-10 sm:py-14 md:p-16 text-center">
+      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 via-card to-accent/10 border border-primary/20 px-6 py-12 sm:p-16 text-center">
         {/* Glow effects */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/15 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(82,102,255,0.08),transparent_70%)]" />
