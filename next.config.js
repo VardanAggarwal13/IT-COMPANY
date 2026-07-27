@@ -6,6 +6,8 @@ const nextConfig = {
       { protocol: 'https', hostname: 'images.unsplash.com' },
       { protocol: 'https', hostname: 'res.cloudinary.com' },
       { protocol: 'https', hostname: 'cdn.smartvings.com' },
+      { protocol: 'https', hostname: 'illustrations.popsy.co' },
+      { protocol: 'https', hostname: 'api.dicebear.com' },
     ],
     deviceSizes: [320, 420, 640, 768, 1024, 1280, 1536],
     imageSizes: [16, 32, 48, 64, 96, 128, 256],

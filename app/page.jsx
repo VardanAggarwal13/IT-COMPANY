@@ -12,12 +12,14 @@ export const metadata = {
 };
 
 import Link from 'next/link';
-import { ArrowRight, Check, Code2, Palette, Rocket, Users, Star, Shield, Cloud, Cpu, Zap, HeartHandshake, Bot, Wrench, Clock, Headphones, Share2, Target, MessageSquare, Video } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowRight, Check, Code2, Palette, Rocket, Users, Shield, Cloud, Cpu, Zap, HeartHandshake, Bot, Wrench, Clock, Headphones, Share2, Target, MessageSquare, Video } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import Card from '@/components/ui/Card';
 import CTASection from '@/components/ui/CTASection';
 import SectionBadge from '@/components/ui/SectionBadge';
 import HeroVisual from '@/components/ui/HeroVisual';
+import TestimonialsCarousel from '@/components/ui/TestimonialsCarousel';
 import { connectDB } from '@/lib/db';
 import Testimonial from '@/models/Testimonial';
 import Service from '@/models/Service';
@@ -44,7 +46,7 @@ const colorMap = {
 async function getTestimonials() {
   try {
     await connectDB();
-    const list = await Testimonial.find({ featured: true }).sort('order').limit(3).lean();
+    const list = await Testimonial.find({ featured: true }).sort('order').limit(20).lean();
     return JSON.parse(JSON.stringify(list));
   } catch { return []; }
 }
@@ -113,37 +115,39 @@ export default async function Home() {
         <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-cyan/6 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="container mx-auto max-w-7xl relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 border border-primary/25 rounded-full mb-4 sm:mb-8">
+          <div className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div className="text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-primary/10 border border-primary/25 rounded-full mb-5 sm:mb-8">
                 <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse flex-shrink-0" />
                 <span className="text-[10px] sm:text-xs font-semibold text-primary tracking-normal sm:tracking-wide uppercase whitespace-nowrap">Trusted by 30+ Clients</span>
               </div>
 
-              <h1 className="text-[26px] sm:text-5xl md:text-6xl lg:text-[64px] font-bold text-foreground leading-[1.1] sm:leading-[1.05] mb-4 sm:mb-6">
-                We Build Software<br />
-                <span className="text-gradient">That Scales</span><br />
+              <h1 className="text-[32px] sm:text-5xl lg:text-6xl xl:text-[64px] font-bold text-foreground leading-[1.2] sm:leading-[1.05] mb-5 sm:mb-6">
+                We Build Software{' '}
+                <br className="hidden sm:block" />
+                <span className="text-gradient">That Scales</span>{' '}
+                <br className="hidden sm:block" />
                 Your Business
               </h1>
 
-              <p className="text-sm sm:text-lg text-body leading-relaxed mb-5 sm:mb-8 max-w-lg">
+              <p className="text-[15px] sm:text-lg text-body leading-relaxed mb-6 sm:mb-8 max-w-md sm:max-w-lg mx-auto md:mx-0">
                 From MVP to enterprise — Smartvings delivers custom web apps, SaaS platforms and cloud solutions with senior engineering, full transparency, and fixed pricing.
               </p>
 
-              <div className="flex gap-2 sm:gap-3 mb-5 sm:mb-10">
-                <Link href="/contact" className="flex-shrink-0">
-                  <Button size="lg" className="gap-1.5 !px-3 !text-sm !h-10 sm:!px-7 sm:!text-[15px] sm:!h-12">
+              <div className="flex justify-center md:justify-start gap-3 mb-6 sm:mb-10">
+                <Link href="/contact" className="flex-1 sm:flex-initial max-w-[220px] sm:max-w-none">
+                  <Button size="lg" className="w-full gap-1.5 !px-5 !text-sm !h-11 sm:!px-7 sm:!text-[15px] sm:!h-12">
                     <span className="sm:hidden">Start Project</span>
                     <span className="hidden sm:inline">Start Your Project</span>
                     <ArrowRight size={14} />
                   </Button>
                 </Link>
-                <Link href="/portfolio" className="flex-shrink-0">
-                  <Button variant="outline" size="lg" className="!px-3 !text-sm !h-10 sm:!px-7 sm:!text-[15px] sm:!h-12">View Our Work</Button>
+                <Link href="/portfolio" className="flex-1 sm:flex-initial max-w-[220px] sm:max-w-none">
+                  <Button variant="outline" size="lg" className="w-full !px-5 !text-sm !h-11 sm:!px-7 sm:!text-[15px] sm:!h-12">View Our Work</Button>
                 </Link>
               </div>
 
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap justify-center md:justify-start gap-2">
                 {trustBadges.map(b => (
                   <span key={b} className="flex items-center gap-1.5 text-xs text-body px-3 py-1.5 bg-muted border border-border rounded-full whitespace-nowrap">
                     <Check size={10} className="text-success flex-shrink-0" /> {b}
@@ -152,7 +156,7 @@ export default async function Home() {
               </div>
             </div>
 
-            <div className="relative hidden lg:block">
+            <div className="relative hidden md:block">
               <HeroVisual />
             </div>
           </div>
@@ -174,7 +178,7 @@ export default async function Home() {
       {/* ─── ABOUT SNAPSHOT ───────────────────── */}
       <section className="py-16 md:py-24 px-4 sm:px-6">
         <div className="container mx-auto max-w-7xl">
-          <div className="grid lg:grid-cols-2 gap-8 md:gap-16 items-center">
+          <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>
               <SectionBadge className="mb-6">About Us</SectionBadge>
               <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-foreground mb-6">
@@ -205,10 +209,12 @@ export default async function Home() {
 
             <div className="relative">
               <div className="relative rounded-3xl overflow-hidden border border-border aspect-[4/3]">
-                <img
+                <Image
                   src="/images/about/team.jpg"
                   alt="Smartvings team collaborating"
-                  className="w-full h-full object-cover"
+                  fill
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 px-4 py-3 bg-card/90 backdrop-blur-md rounded-2xl border border-border shadow-xl">
@@ -248,7 +254,13 @@ export default async function Home() {
               return (
                 <Card key={s._id || s.title} className="group gradient-border hover:-translate-y-1.5 transition-all duration-300 cursor-pointer overflow-hidden p-0">
                   <div className="relative h-36 overflow-hidden">
-                    <img src={s.imageUrl || '/images/services/software-dev.jpg'} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" width={400} height={144} />
+                    <Image
+                      src={s.imageUrl || '/images/services/software-dev.jpg'}
+                      alt={s.title}
+                      fill
+                      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
                     <div className={`absolute bottom-3 left-3 w-8 h-8 ${cls.bg} border ${cls.border} rounded-lg flex items-center justify-center`}>
                       <span className={cls.color}><IconComp size={18} /></span>
@@ -363,26 +375,8 @@ export default async function Home() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">What Our <span className="text-gradient">Clients Say</span></h2>
             <p className="text-body max-w-xl mx-auto">Don&apos;t take our word for it — here is what the people who hired us have to say.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 mb-10">
-            {testimonials.map((t, i) => (
-              <Card key={t._id || i} className="p-5 md:p-7 gradient-border hover:-translate-y-1 transition-all duration-300 flex flex-col">
-                <div className="flex gap-0.5 mb-5">
-                  {Array.from({ length: t.rating || 5 }).map((_, j) => (
-                    <Star key={j} size={14} className="text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-body text-sm leading-relaxed mb-6 italic flex-1">&ldquo;{t.message}&rdquo;</p>
-                <div className="flex items-center gap-3 pt-5 border-t border-border">
-                  <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center text-white text-sm font-bold shadow-md shadow-primary/20 flex-shrink-0">
-                    {t.name?.[0] || '?'}
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold text-foreground">{t.name}</p>
-                    <p className="text-xs text-body">{t.designation}{t.company ? `, ${t.company}` : ''}</p>
-                  </div>
-                </div>
-              </Card>
-            ))}
+          <div className="mb-10">
+            <TestimonialsCarousel testimonials={testimonials} />
           </div>
           <div className="text-center">
             <Link href="/about#testimonials">

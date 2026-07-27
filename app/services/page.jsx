@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Code2, Cloud, Palette, Zap, Cpu, Bot, Wrench, Rocket, Share2, Target, MessageSquare, Video, ArrowRight, CheckCircle } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import PageHero from '@/components/ui/PageHero';
@@ -92,11 +93,12 @@ export default async function Services() {
               return (
                 <Card key={s._id} className="group hover:border-primary/30 hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden p-0">
                   <div className="relative h-44 overflow-hidden flex-shrink-0">
-                    <img
+                    <Image
                       src={s.imageUrl}
                       alt={s.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                      loading="lazy"
+                      fill
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-card via-card/30 to-transparent" />
                     <div className="absolute bottom-3 left-4 flex items-center gap-2">

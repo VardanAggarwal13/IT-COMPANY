@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, SlidersHorizontal } from 'lucide-react';
 import Link from 'next/link';
+import Image from 'next/image';
 import Card from '@/components/ui/Card';
 import PageHero from '@/components/ui/PageHero';
 import CTASection from '@/components/ui/CTASection';
@@ -94,7 +95,13 @@ export default function PortfolioClient({ initialProjects }) {
                 <motion.div key={project._id} layout initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.2 }}>
                   <Card className="overflow-hidden group hover:border-primary/40 hover:-translate-y-1 transition-all duration-300">
                     <div className="relative aspect-video overflow-hidden bg-muted">
-                      <img src={project.imageLink} alt={project.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                      <Image
+                        src={project.imageLink}
+                        alt={project.title}
+                        fill
+                        sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
                       {project.category && (
                         <div className="absolute top-4 left-4">
                           <span className="px-3 py-1 bg-background/80 backdrop-blur-sm border border-border text-foreground text-xs font-semibold rounded-lg">{project.category}</span>

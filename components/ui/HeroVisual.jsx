@@ -1,13 +1,18 @@
 'use client';
 
+import Image from 'next/image';
+
 export default function HeroVisual() {
   return (
     <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
       {/* Main image */}
-      <img
+      <Image
         src="/images/hero/tech-dark.jpg"
         alt="Software development and technology services"
-        className="w-full h-full object-cover"
+        fill
+        priority
+        sizes="(min-width: 768px) 50vw, 100vw"
+        className="object-cover"
       />
 
       {/* Subtle dark overlay to blend with dark theme */}

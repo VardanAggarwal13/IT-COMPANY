@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft, Clock, Tag, Calendar } from 'lucide-react';
 import Card from '@/components/ui/Card';
 import CTASection from '@/components/ui/CTASection';
@@ -78,8 +79,15 @@ export default async function BlogPost({ params }) {
 
         {/* Cover image */}
         {post.coverImage && (
-          <div className="rounded-2xl overflow-hidden border border-border mb-10">
-            <img src={post.coverImage} alt={post.title} className="w-full object-cover" />
+          <div className="relative aspect-video rounded-2xl overflow-hidden border border-border mb-10">
+            <Image
+              src={post.coverImage}
+              alt={post.title}
+              fill
+              priority
+              sizes="(min-width: 1024px) 768px, 100vw"
+              className="object-cover"
+            />
           </div>
         )}
 

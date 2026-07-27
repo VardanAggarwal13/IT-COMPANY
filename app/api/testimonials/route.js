@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { connectDB } from '@/lib/db';
 import Testimonial from '@/models/Testimonial';
 import { verifyAdminAuth } from '@/lib/auth';
@@ -27,6 +28,7 @@ export async function POST(request) {
     await connectDB();
     const body = await request.json();
     const testimonial = await Testimonial.create(body);
+    revalidatePath('/');
     return NextResponse.json({ status: 'success', data: testimonial }, { status: 201 });
   } catch (error) {
     return NextResponse.json({ status: 'error', message: error.message }, { status: 500 });
