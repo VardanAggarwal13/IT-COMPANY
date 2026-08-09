@@ -47,10 +47,10 @@ export default function Footer() {
             <p className="text-sm text-body leading-relaxed mb-6 max-w-xs">
               Software development, digital marketing and creative services. We build products and grow businesses with code, ads and content.
             </p>
-            <a href="mailto:contact@smartvings.com"
+            <a href="mailto:teamsmartvings@gmail.com"
               className="inline-flex items-center gap-2 text-sm text-body hover:text-primary transition-colors mb-6">
               <Mail size={15} className="text-primary" />
-              contact@smartvings.com
+              teamsmartvings@gmail.com
             </a>
             <div className="flex gap-3 justify-center sm:justify-start">
               {socials.map(({ Icon, href, label }) => (

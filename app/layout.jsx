@@ -82,10 +82,10 @@ export default function RootLayout({ children }) {
     numberOfEmployees: { '@type': 'QuantitativeValue', value: 12 },
     contactPoint: {
       '@type': 'ContactPoint',
-      email: 'contact@smartvings.com',
+      email: 'teamsmartvings@gmail.com',
       contactType: 'customer service',
       availableLanguage: ['English'],
-      areaServed: ['US', 'GB', 'IN', 'AU', 'CA'],
+      areaServed: ['IN'],
     },
     sameAs: [
       'https://twitter.com/smartvings',

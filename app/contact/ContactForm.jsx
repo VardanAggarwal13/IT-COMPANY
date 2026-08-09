@@ -162,9 +162,9 @@ export default function ContactForm() {
               <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-5">Contact Info</h3>
               <div className="space-y-4">
                 {[
-                  { Icon: Mail,   label: 'Email Us',   value: 'contact@smartvings.com', href: 'mailto:contact@smartvings.com', color: 'text-primary',  bg: 'bg-primary/10', border: 'border-primary/20' },
-                  { Icon: Phone,  label: 'Call Us',    value: '+91 (183) 523-4987',     href: 'tel:+911835234987',            color: 'text-cyan',    bg: 'bg-cyan/10',    border: 'border-cyan/20' },
-                  { Icon: MapPin, label: 'Location',   value: 'New York, USA',          href: null,                           color: 'text-purple',  bg: 'bg-purple/10',  border: 'border-purple/20' },
+                  { Icon: Mail,   label: 'Email Us',   value: 'teamsmartvings@gmail.com', href: 'mailto:teamsmartvings@gmail.com', color: 'text-primary',  bg: 'bg-primary/10', border: 'border-primary/20' },
+                  { Icon: Phone,  label: 'Call Us',    value: '7009176728',               href: 'tel:+917009176728',             color: 'text-cyan',    bg: 'bg-cyan/10',    border: 'border-cyan/20' },
+                  { Icon: MapPin, label: 'Location',   value: 'Delhi, India',             href: null,                           color: 'text-purple',  bg: 'bg-purple/10',  border: 'border-purple/20' },
                 ].map(({ Icon, label, value, href, color, bg, border }) => (
                   <div key={label} className="flex items-center gap-4">
                     <div className={`w-10 h-10 ${bg} border ${border} rounded-xl flex items-center justify-center flex-shrink-0`}>
