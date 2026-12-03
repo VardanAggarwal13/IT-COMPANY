@@ -1,32 +1,38 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import Button from './Button';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-const CTASection = ({ title, titleGradient, description, buttonText = 'Get in Touch', href = '/contact', secondaryText, secondaryHref, className = '' }) => (
-  <section className={`py-12 sm:py-16 md:py-24 px-4 sm:px-6 ${className}`}>
-    <div className="container mx-auto max-w-5xl">
-      <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-primary/20 via-card to-accent/10 border border-primary/20 px-6 py-12 sm:p-16 text-center">
-        {/* Glow effects */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-primary/15 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(82,102,255,0.08),transparent_70%)]" />
-
-        <div className="relative z-10">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
-            {title}{' '}
-            {titleGradient && <span className="text-gradient">{titleGradient}</span>}
-          </h2>
-          <p className="text-base sm:text-lg text-body mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed">{description}</p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <Link href={href}>
-              <Button size="lg">{buttonText} <ArrowRight className="ml-2" size={18} /></Button>
-            </Link>
-            {secondaryText && secondaryHref && (
-              <Link href={secondaryHref}>
-                <Button variant="outline" size="lg">{secondaryText}</Button>
-              </Link>
-            )}
-          </div>
-        </div>
+// Props kept backwards-compatible with the previous dark design (titleGradient is now simply accent text).
+const CTASection = ({
+  title,
+  titleGradient,
+  description,
+  buttonText = 'Talk to Our Team',
+  href = '/contact',
+  secondaryText,
+  secondaryHref,
+  className = '',
+}) => (
+  <section aria-label="Call to action" className={cn('container py-section', className)}>
+    <div className="flex flex-col items-start gap-6 rounded-2xl border border-primary/15 bg-gradient-to-r from-accent via-tint-blue to-accent px-[var(--gutter)] py-[var(--space-section-sm)] sm:px-[calc(var(--gutter)*1.5)] lg:flex-row lg:items-center lg:justify-between">
+      <div className="max-w-xl">
+        <h2 className="text-h2 text-primary-dark">
+          {title} {titleGradient}
+        </h2>
+        {description && <p className="mt-2 text-sm leading-relaxed text-body">{description}</p>}
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <Button asChild size="lg">
+          <Link href={href}>
+            {buttonText} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </Button>
+        {secondaryText && secondaryHref && (
+          <Button asChild size="lg" variant="outline">
+            <Link href={secondaryHref}>{secondaryText}</Link>
+          </Button>
+        )}
       </div>
     </div>
   </section>

@@ -1,108 +1,86 @@
 import Link from 'next/link';
-import Image from 'next/image';
-import { Github, Twitter, Linkedin, Mail, ArrowRight } from 'lucide-react';
+import { FaLinkedinIn, FaXTwitter, FaGithub, FaInstagram, FaFacebookF, FaYoutube } from 'react-icons/fa6';
+import { footerColumns, site } from '@/lib/site';
+import Newsletter from './Newsletter';
+import Logo from './Logo';
 
-const footerLinks = {
-  Services: [
-    { name: 'Web Development',         path: '/services' },
-    { name: 'SaaS Development',         path: '/services' },
-    { name: 'UI/UX Design',             path: '/services' },
-    { name: 'Social Media Marketing',   path: '/services' },
-    { name: 'Digital Marketing',        path: '/services' },
-    { name: 'Performance Marketing',    path: '/services' },
-    { name: 'Video Creation & Editing', path: '/services' },
-    { name: 'IT Consulting',            path: '/services' },
-  ],
-  Company: [
-    { name: 'About Us',  path: '/about' },
-    { name: 'Portfolio', path: '/portfolio' },
-    { name: 'Blog',      path: '/blog' },
-    { name: 'Contact',   path: '/contact' },
-  ],
-};
-
-const socials = [
-  { Icon: Github,   href: '#', label: 'GitHub' },
-  { Icon: Twitter,  href: '#', label: 'Twitter' },
-  { Icon: Linkedin, href: '#', label: 'LinkedIn' },
+const socialDefs = [
+  { key: 'linkedin', label: 'LinkedIn', Icon: FaLinkedinIn },
+  { key: 'twitter', label: 'X (Twitter)', Icon: FaXTwitter },
+  { key: 'github', label: 'GitHub', Icon: FaGithub },
+  { key: 'instagram', label: 'Instagram', Icon: FaInstagram },
+  { key: 'facebook', label: 'Facebook', Icon: FaFacebookF },
+  { key: 'youtube', label: 'YouTube', Icon: FaYoutube },
 ];
 
 export default function Footer() {
+  const socials = socialDefs.filter((s) => site.social[s.key]);
+
   return (
-    <footer className="border-t border-border bg-card/50 backdrop-blur-sm">
-      {/* Main footer */}
-      <div className="container mx-auto px-4 sm:px-6 max-w-7xl py-12 sm:py-16">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-12">
-
-          {/* Brand */}
-          <div className="sm:col-span-2 lg:col-span-2 flex flex-col items-center sm:items-start text-center sm:text-left">
-            <Link href="/" className="flex items-center gap-3 mb-5 group">
-              <div className="h-14 w-14 sm:h-20 sm:w-20 rounded-2xl overflow-hidden flex-shrink-0 bg-white shadow-lg shadow-primary/20 group-hover:shadow-primary/40 transition-all duration-200">
-                <Image src="/images/logo.webp" alt="Smartvings" width={80} height={80} className="w-full h-full object-cover" />
-              </div>
-              <span className="text-2xl font-bold text-foreground">
-                Smart<span className="text-gradient">vings</span>
-              </span>
+    <footer className="border-t bg-card">
+      <div className="container py-8 sm:py-12">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <Link href="/" className="inline-flex items-center" aria-label="Smartvings home">
+              <Logo className="h-14" />
             </Link>
-            <p className="text-sm text-body leading-relaxed mb-6 max-w-xs">
-              Software development, digital marketing and creative services. We build products and grow businesses with code, ads and content.
+            <p className="mt-4 max-w-xs text-sm leading-relaxed text-body">
+              Building digital products and solutions that create real value for businesses.
             </p>
-            <a href="mailto:teamsmartvings@gmail.com"
-              className="inline-flex items-center gap-2 text-sm text-body hover:text-primary transition-colors mb-6">
-              <Mail size={15} className="text-primary" />
-              teamsmartvings@gmail.com
-            </a>
-            <div className="flex gap-3 justify-center sm:justify-start">
-              {socials.map(({ Icon, href, label }) => (
-                <a key={label} href={href} aria-label={label}
-                  className="w-9 h-9 bg-muted border border-border rounded-lg flex items-center justify-center text-body hover:text-primary hover:border-primary/50 hover:bg-primary/5 transition-all duration-200">
-                  <Icon size={16} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Links */}
-          {Object.entries(footerLinks).map(([title, links]) => (
-            <div key={title} className="flex flex-col items-center sm:items-start text-center sm:text-left">
-              <h3 className="font-semibold text-foreground mb-5 text-sm uppercase tracking-wider">{title}</h3>
-              <ul className="space-y-3">
-                {links.map(link => (
-                  <li key={link.name}>
-                    <Link href={link.path}
-                      className="text-sm text-body hover:text-primary transition-colors inline-flex items-center gap-1.5 group">
-                      <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 -translate-x-1 group-hover:translate-x-0 transition-all duration-200 hidden sm:block" />
-                      {link.name}
-                    </Link>
+            {socials.length > 0 && (
+              <ul className="mt-5 flex gap-2">
+                {socials.map(({ key, label, Icon }) => (
+                  <li key={key}>
+                    <a
+                      href={site.social[key]}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex h-9 w-9 items-center justify-center rounded-full border text-body transition-colors hover:border-primary hover:bg-accent hover:text-primary"
+                    >
+                      <Icon className="h-4 w-4" />
+                    </a>
                   </li>
                 ))}
               </ul>
-            </div>
-          ))}
-
-          {/* Get in Touch */}
-          <div className="flex flex-col items-center sm:items-start text-center sm:text-left">
-            <h3 className="font-semibold text-foreground mb-5 text-sm uppercase tracking-wider">Get in Touch</h3>
-            <p className="text-sm text-body leading-relaxed mb-5">
-              Have a project in mind? We&apos;d love to hear from you.
-            </p>
-            <Link href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-gradient-primary text-white text-sm font-semibold rounded-xl shadow-lg shadow-primary/25 hover:shadow-primary/40 hover:scale-[1.02] transition-all duration-200 mb-4">
-              Start a Project <ArrowRight size={15} />
-            </Link>
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse flex-shrink-0" />
-              <span className="text-xs text-muted-foreground">Avg. response within 24 hours</span>
-            </div>
+            )}
           </div>
 
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-6">
+            {footerColumns.map((col) => (
+              <div key={col.title}>
+                <h2 className="text-sm font-semibold text-foreground">{col.title}</h2>
+                <ul className="mt-3 space-y-0.5">
+                  {col.links.map((link) => (
+                    <li key={link.name}>
+                      <Link href={link.href} className="inline-block py-1.5 text-sm text-body transition-colors hover:text-primary">
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </nav>
+
+          <div className="sm:col-span-2 lg:col-span-3">
+            <h2 className="text-sm font-semibold text-foreground">Subscribe to our Newsletter</h2>
+            <p className="mb-4 mt-2 text-sm leading-relaxed text-body">
+              Get the latest insights, trends and updates in your inbox.
+            </p>
+            <Newsletter />
+          </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-border">
-        <div className="container mx-auto px-4 sm:px-6 max-w-7xl py-5 text-center">
-          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} Smartvings. All rights reserved.</p>
+      <div className="border-t">
+        <div className="container flex flex-col items-center justify-between gap-3 py-5 text-xs text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <ul className="flex items-center gap-2">
+            <li><Link href="/privacy-policy" className="inline-block px-2 py-2 hover:text-primary">Privacy Policy</Link></li>
+            <li><Link href="/terms-of-service" className="inline-block px-2 py-2 hover:text-primary">Terms of Service</Link></li>
+            <li><Link href="/sitemap.xml" className="inline-block px-2 py-2 hover:text-primary">Sitemap</Link></li>
+          </ul>
         </div>
       </div>
     </footer>

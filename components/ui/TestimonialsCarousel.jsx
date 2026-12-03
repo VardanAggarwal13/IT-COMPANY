@@ -1,142 +1,74 @@
 'use client';
 
-import { useRef, useCallback, useEffect, useState } from 'react';
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
-import Card from '@/components/ui/Card';
+import { useCallback, useEffect, useState } from 'react';
+import Image from 'next/image';
+import useEmblaCarousel from 'embla-carousel-react';
+import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 
-const AUTOPLAY_MS = 4000;
+function initials(name = '') {
+  return name.split(' ').map((p) => p[0]).slice(0, 2).join('').toUpperCase();
+}
 
-export default function TestimonialsCarousel({ testimonials }) {
-  const trackRef = useRef(null);
-  const timerRef = useRef(null);
-  const indexRef = useRef(0);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const count = testimonials.length;
+export default function TestimonialsCarousel({ testimonials = [], heading }) {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', loop: testimonials.length > 3, slidesToScroll: 1 });
+  const [canPrev, setCanPrev] = useState(false);
+  const [canNext, setCanNext] = useState(true);
 
-  // Scroll to a card's exact offset — avoids drifting off the browser's
-  // scroll-snap points, which is what caused the forward/backward bounce.
-  const goToIndex = useCallback((i) => {
-    const track = trackRef.current;
-    if (!track || count === 0) return;
-    const wrapped = ((i % count) + count) % count;
-    indexRef.current = wrapped;
-    const card = track.children[wrapped];
-    if (card) track.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
-  }, [count]);
-
-  const restartAutoplay = useCallback(() => {
-    clearInterval(timerRef.current);
-    if (count <= 1) return;
-    timerRef.current = setInterval(() => goToIndex(indexRef.current + 1), AUTOPLAY_MS);
-  }, [goToIndex, count]);
+  const sync = useCallback(() => {
+    if (!emblaApi) return;
+    setCanPrev(emblaApi.canScrollPrev());
+    setCanNext(emblaApi.canScrollNext());
+  }, [emblaApi]);
 
   useEffect(() => {
-    restartAutoplay();
-    return () => clearInterval(timerRef.current);
-  }, [restartAutoplay]);
+    if (!emblaApi) return;
+    sync();
+    emblaApi.on('select', sync).on('reInit', sync);
+    return () => { emblaApi.off('select', sync).off('reInit', sync); };
+  }, [emblaApi, sync]);
 
-  // Keep the dots in sync with whatever card is actually centered — covers
-  // manual drag/swipe as well as button/autoplay navigation.
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    let raf;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        let closest = 0;
-        let minDist = Infinity;
-        Array.from(track.children).forEach((child, i) => {
-          const dist = Math.abs(child.offsetLeft - track.scrollLeft);
-          if (dist < minDist) { minDist = dist; closest = i; }
-        });
-        indexRef.current = closest;
-        setActiveIndex(closest);
-      });
-    };
-    track.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      track.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  const handleManual = (dir) => {
-    goToIndex(indexRef.current + dir);
-    restartAutoplay();
-  };
-
-  const handleDot = (i) => {
-    goToIndex(i);
-    restartAutoplay();
-  };
+  if (!testimonials.length) return null;
 
   return (
-    <div
-      className="relative"
-      onMouseEnter={() => clearInterval(timerRef.current)}
-      onMouseLeave={restartAutoplay}
-    >
-      <div
-        ref={trackRef}
-        className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {testimonials.map((t, i) => (
-          <Card
-            key={t._id || i}
-            className="snap-start shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] p-5 md:p-7 gradient-border hover:-translate-y-1 transition-all duration-300 flex flex-col"
-          >
-            <div className="flex gap-0.5 mb-5">
-              {Array.from({ length: t.rating || 5 }).map((_, j) => (
-                <Star key={j} size={14} className="text-yellow-400 fill-yellow-400" />
-              ))}
-            </div>
-            <p className="text-body text-sm leading-relaxed mb-6 italic flex-1">&ldquo;{t.message}&rdquo;</p>
-            <div className="flex items-center gap-3 pt-5 border-t border-border">
-              <div className="w-10 h-10 bg-gradient-primary rounded-xl flex items-center justify-center text-white text-sm font-bold shadow-md shadow-primary/20 flex-shrink-0">
-                {t.name?.[0] || '?'}
-              </div>
-              <div>
-                <p className="text-sm font-bold text-foreground">{t.name}</p>
-                <p className="text-xs text-body">{t.designation}{t.company ? `, ${t.company}` : ''}</p>
-              </div>
-            </div>
-          </Card>
-        ))}
+    <div>
+      <div className="mb-8 flex items-end justify-between gap-4 sm:mb-6">
+        {heading}
+        <div className="flex gap-2">
+          <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={() => emblaApi?.scrollPrev()} disabled={!canPrev && testimonials.length <= 3} aria-label="Previous testimonials">
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button variant="outline" size="icon" className="h-9 w-9 rounded-full" onClick={() => emblaApi?.scrollNext()} disabled={!canNext && testimonials.length <= 3} aria-label="Next testimonials">
+            <ChevronRight className="h-4 w-4" />
+          </Button>
+        </div>
       </div>
 
-      <div className="flex items-center justify-center gap-4 mt-8">
-        <button
-          type="button"
-          onClick={() => handleManual(-1)}
-          aria-label="Previous testimonial"
-          className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:border-primary/50 hover:text-primary transition-colors flex-shrink-0"
-        >
-          <ChevronLeft size={18} />
-        </button>
-
-        <div className="flex items-center gap-1.5">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => handleDot(i)}
-              aria-label={`Go to testimonial ${i + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === activeIndex ? 'w-6 bg-primary' : 'w-1.5 bg-border hover:bg-primary/40'
-              }`}
-            />
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="-ml-5 flex">
+          {testimonials.map((t, i) => (
+            <figure key={t._id || i} className="min-w-0 shrink-0 grow-0 basis-full pl-5 md:basis-1/2 lg:basis-1/3">
+              <div className={cn('flex h-full flex-col rounded-2xl border bg-card p-6 shadow-card', i === 0 && 'bg-tint-blue')}>
+                <Quote className="mb-3 h-7 w-7 fill-primary/15 text-primary/40" aria-hidden="true" />
+                <blockquote className="flex-1 text-sm leading-relaxed text-foreground/90">“{t.message}”</blockquote>
+                <figcaption className="mt-5 flex items-center gap-3">
+                  {t.avatar ? (
+                    <Image src={t.avatar} alt="" width={40} height={40} unoptimized className="h-10 w-10 rounded-full object-cover" />
+                  ) : (
+                    <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent text-xs font-bold text-primary">{initials(t.name)}</span>
+                  )}
+                  <span>
+                    <span className="block text-sm font-semibold text-foreground">{t.name}</span>
+                    <span className="block text-xs text-muted-foreground">
+                      {t.designation}{t.company ? `, ${t.company}` : ''}
+                    </span>
+                  </span>
+                </figcaption>
+              </div>
+            </figure>
           ))}
         </div>
-
-        <button
-          type="button"
-          onClick={() => handleManual(1)}
-          aria-label="Next testimonial"
-          className="w-10 h-10 flex items-center justify-center rounded-full border border-border text-foreground hover:border-primary/50 hover:text-primary transition-colors flex-shrink-0"
-        >
-          <ChevronRight size={18} />
-        </button>
       </div>
     </div>
   );

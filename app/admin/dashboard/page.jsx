@@ -1,9 +1,9 @@
 'use client';
 import { useState, useEffect, useCallback } from 'react';
+import Logo from '@/components/layout/Logo';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import { LayoutDashboard, FolderOpen, MessageSquare, Star, BookOpen, Wrench, LogOut, Plus, Trash2, Edit2, Check, X, Mail, Users, ShieldCheck, Eye, EyeOff, Menu } from 'lucide-react';
-import Card from '@/components/ui/Card';
+import Card from '@/components/ui/card';
 
 const inputClass = "w-full px-3 py-2.5 bg-background border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/60 focus:ring-1 focus:ring-primary/20 transition-colors text-sm";
 
@@ -120,10 +120,7 @@ export default function AdminDashboard() {
     <>
       <div className="p-5 border-b border-border">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg overflow-hidden bg-white shadow-md shadow-primary/20 flex-shrink-0">
-            <Image src="/images/logo.webp" alt="Smartvings" width={32} height={32} className="w-full h-full object-cover" />
-          </div>
-          <span className="font-bold text-foreground">Smart<span className="text-gradient">vings</span></span>
+          <Logo className="h-8 w-auto" />
         </div>
       </div>
       <nav className="flex-1 p-3 space-y-0.5 overflow-y-auto">
@@ -179,10 +176,7 @@ export default function AdminDashboard() {
             <Menu size={20} />
           </button>
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg overflow-hidden bg-white shadow-sm flex-shrink-0">
-              <Image src="/images/logo.webp" alt="Smartvings" width={28} height={28} className="w-full h-full object-cover" />
-            </div>
-            <span className="font-bold text-sm text-foreground">Smart<span className="text-gradient">vings</span></span>
+            <Logo className="h-8 w-auto" />
           </div>
           <div className="w-9" /> {/* spacer to balance hamburger */}
         </header>

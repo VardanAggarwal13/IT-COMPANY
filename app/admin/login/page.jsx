@@ -2,8 +2,8 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, Shield } from 'lucide-react';
-import Image from 'next/image';
-import Card from '@/components/ui/Card';
+import Logo from '@/components/layout/Logo';
+import Card from '@/components/ui/card';
 
 export default function AdminLogin() {
   const router = useRouter();
@@ -44,19 +44,12 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-background px-6 relative overflow-hidden">
       {/* Ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[37.5rem] h-[37.5rem] bg-primary/5 rounded-full blur-[7.5rem] pointer-events-none" />
 
       <div className="w-full max-w-sm relative z-10">
         {/* Logo */}
         <div className="flex justify-center mb-8">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl overflow-hidden bg-white shadow-lg shadow-primary/30 flex-shrink-0">
-              <Image src="/images/logo.webp" alt="Smartvings" width={40} height={40} className="w-full h-full object-cover" priority />
-            </div>
-            <span className="text-2xl font-bold text-foreground">
-              Smart<span className="text-gradient">vings</span>
-            </span>
-          </div>
+          <Logo priority className="h-16 w-auto" />
         </div>
 
         <Card className="p-8">

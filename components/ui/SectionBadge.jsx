@@ -1,15 +1,16 @@
-const SectionBadge = ({ children, variant = 'primary', className = '' }) => {
-  const styles = {
-    primary: 'bg-primary/10 border-primary/20 text-primary',
-    cyan: 'bg-cyan/10 border-cyan/20 text-cyan',
-    gold: 'bg-gold/10 border-gold/20 text-gold',
-    muted: 'bg-muted border-border text-muted-foreground',
-  };
-  return (
-    <span className={`inline-flex items-center gap-1.5 px-3 py-1 border rounded-full text-xs font-semibold uppercase tracking-wider ${styles[variant]} ${className}`}>
-      {children}
-    </span>
-  );
+import { cn } from '@/lib/utils';
+
+const styles = {
+  primary: 'bg-accent text-accent-foreground border-primary/15',
+  cyan: 'bg-sky-50 text-sky-700 border-sky-200',
+  gold: 'bg-amber-50 text-amber-700 border-amber-200',
+  muted: 'bg-muted text-muted-foreground border-border',
 };
+
+const SectionBadge = ({ children, variant = 'primary', className = '' }) => (
+  <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-wider', styles[variant] ?? styles.primary, className)}>
+    {children}
+  </span>
+);
 
 export default SectionBadge;

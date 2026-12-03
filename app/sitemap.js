@@ -1,16 +1,39 @@
-const BASE_URL = 'https://smartvings.com';
+﻿import { getAllPosts } from '@/lib/blog';
+import { absoluteUrl } from '@/lib/site';
+import { services } from '@/lib/content/services';
+import { industries } from '@/lib/content/industries';
+import { products } from '@/lib/content/products';
+import { caseStudies } from '@/lib/content/case-studies';
 
-export default function sitemap() {
-  const now = new Date().toISOString();
+export const revalidate = 3600;
 
-  const staticRoutes = [
-    { url: BASE_URL, lastModified: now, changeFrequency: 'weekly', priority: 1.0 },
-    { url: `${BASE_URL}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE_URL}/services`, lastModified: now, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${BASE_URL}/portfolio`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE_URL}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
-    { url: `${BASE_URL}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.6 },
+// Static pages have no real modification date, so lastModified is omitted rather than faked.
+const entry = (path, changeFrequency, priority) => ({ url: absoluteUrl(path), changeFrequency, priority });
+
+export default async function sitemap() {
+  const pages = [
+    entry('/', 'weekly', 1.0),
+    entry('/services', 'monthly', 0.9),
+    ...services.map((s) => entry(`/services/${s.slug}`, 'monthly', 0.8)),
+    entry('/industries', 'monthly', 0.8),
+    ...industries.map((i) => entry(`/industries/${i.slug}`, 'monthly', 0.7)),
+    entry('/products', 'monthly', 0.8),
+    ...products.map((p) => entry(`/products/${p.slug}`, 'monthly', 0.7)),
+    entry('/portfolio', 'weekly', 0.8),
+    ...caseStudies.map((c) => entry(`/portfolio/${c.slug}`, 'monthly', 0.7)),
+    entry('/about', 'monthly', 0.6),
+    entry('/blog', 'weekly', 0.7),
+    entry('/contact', 'yearly', 0.6),
+    entry('/privacy-policy', 'yearly', 0.2),
+    entry('/terms-of-service', 'yearly', 0.2),
   ];
 
-  return staticRoutes;
+  const posts = (await getAllPosts()).map((p) => ({
+    url: absoluteUrl(`/blog/${p.slug}`),
+    lastModified: p.updatedAt || p.createdAt,
+    changeFrequency: 'monthly',
+    priority: 0.6,
+  }));
+
+  return [...pages, ...posts];
 }
